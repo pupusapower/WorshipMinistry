@@ -172,7 +172,7 @@ def handle_song_replacement(filtered_df: pd.DataFrame, random_samples: pd.DataFr
                         if keep_song_insertion not in allowed_entries:
                             print("Invalid input. Please try again.\n")
 
-                    random_samples = pd.concat([random_samples, filtered_df[filtered_df['Song'].isin(closest_song_match)]])
+                random_samples = pd.concat([random_samples, filtered_df[filtered_df['Song'].isin(closest_song_match)]])
         else:
             random_samples = random_samples.drop(index=removed_samples.index)
             existing_samples = random_samples.copy()
